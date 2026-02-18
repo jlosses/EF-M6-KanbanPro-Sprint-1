@@ -1,0 +1,29 @@
+<h1>Dashboard</h1>
+{{#each boards}}
+  <h2>{{name}}</h2>
+  {{#each lists}}
+    <div class="list">
+      <h3>{{name}}</h3>
+      <ul>
+        {{#each cards}}
+          <li>{{title}}: {{description}}</li>
+        {{/each}}
+      </ul>
+    </div>
+  {{/each}}
+{{/each}}
+
+<h2>Añadir Nueva Tarea</h2>
+<form action="/nueva-tarjeta" method="POST">
+    <label for="listId">Lista:</label>
+    <select id="listId" name="listId" required>
+        {{#each boards.0.lists}}
+            <option value="{{id}}">{{name}}</option>
+        {{/each}}
+    </select>
+    <label for="title">Título:</label>
+    <input type="text" id="title" name="title" required>
+    <label for="description">Descripción:</label>
+    <textarea id="description" name="description"></textarea>
+    <button type="submit">Añadir Tarea</button>
+</form>
